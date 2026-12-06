@@ -1,0 +1,23 @@
+{
+  "username": "Kummorrii",
+  "name": "Glenn Michael L. Orlanes",
+  "role": "Aspiring Developer",
+  "school": "BSIT-2 @ Cebu Institute of Technology",
+  "status": "Surviving College",
+  "currently": "larping in tech",
+  "email": "glennmichael.orlanes@cit.edu",
+  "socials": [
+    {
+      "label": "Facebook",
+      "url": "https://www.facebook.com/me.is.glennorlanes",
+      "display": "facebook.com/me.is.glennorlanes"
+    },
+    {
+      "label": "Instagram",
+      "url": "https://www.instagram.com/roscaelifer__/",
+      "display": "instagram.com/roscaelifer__"
+    }
+  ],
+  "max_projects": 6,
+  "avatar": "assets/avatar-small.jpg"
+}

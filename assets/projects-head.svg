@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="94" viewBox="0 0 900 94"><style>.m{font:14px 'SF Mono','Cascadia Code',Consolas,'Courier New',monospace}.s{font:12px 'SF Mono','Cascadia Code',Consolas,'Courier New',monospace}.big{font:bold 26px 'SF Mono','Cascadia Code',Consolas,'Courier New',monospace}.blink{animation:b 1s steps(2) infinite}@keyframes b{50%{opacity:0}}</style><rect x="2" y="2" width="896" height="80" rx="10" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+<path d="M2 36 H898" stroke="#30363d"/>
+<circle cx="24" cy="19" r="5" fill="#ff5f56"/>
+<circle cx="42" cy="19" r="5" fill="#ffbd2e"/>
+<circle cx="60" cy="19" r="5" fill="#27c93f"/>
+<text x="24" y="64" class="m" fill="#c9d1d9"><tspan fill="#3fb950">$</tspan> ls ~/projects<tspan fill="#3fb950" class="blink"> █</tspan></text></svg>

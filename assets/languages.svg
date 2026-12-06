@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="272" viewBox="0 0 900 272"><style>.m{font:14px 'SF Mono','Cascadia Code',Consolas,'Courier New',monospace}.s{font:12px 'SF Mono','Cascadia Code',Consolas,'Courier New',monospace}.big{font:bold 26px 'SF Mono','Cascadia Code',Consolas,'Courier New',monospace}.blink{animation:b 1s steps(2) infinite}@keyframes b{50%{opacity:0}}</style><rect x="2" y="2" width="896" height="258" rx="10" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+<path d="M2 36 H898" stroke="#30363d"/>
+<circle cx="24" cy="19" r="5" fill="#ff5f56"/>
+<circle cx="42" cy="19" r="5" fill="#ffbd2e"/>
+<circle cx="60" cy="19" r="5" fill="#27c93f"/>
+<text x="24" y="64" class="m" fill="#c9d1d9"><tspan fill="#3fb950">$</tspan> cat languages.txt<tspan fill="#3fb950" class="blink"> █</tspan></text>
+<rect x="24" y="95" width="16" height="16" rx="3" fill="#f1e05a"/>
+<text x="50" y="108" class="m" fill="#c9d1d9" font-weight="bold">JavaScript</text>
+<rect x="180" y="97" width="626" height="12" rx="6" fill="#21262d"/>
+<rect x="180" y="97" width="313.0" height="12" rx="6" fill="#f1e05a"/>
+<text x="876" y="108" class="m" fill="#c9d1d9" text-anchor="end">50%</text>
+<rect x="24" y="129" width="16" height="16" rx="3" fill="#3572a5"/>
+<text x="50" y="142" class="m" fill="#c9d1d9" font-weight="bold">Python</text>
+<rect x="180" y="131" width="626" height="12" rx="6" fill="#21262d"/>
+<rect x="180" y="131" width="137.72" height="12" rx="6" fill="#3572a5"/>
+<text x="876" y="142" class="m" fill="#c9d1d9" text-anchor="end">22%</text>
+<rect x="24" y="163" width="16" height="16" rx="3" fill="#3178c6"/>
+<text x="50" y="176" class="m" fill="#c9d1d9" font-weight="bold">TypeScript</text>
+<rect x="180" y="165" width="626" height="12" rx="6" fill="#21262d"/>
+<rect x="180" y="165" width="106.42" height="12" rx="6" fill="#3178c6"/>
+<text x="876" y="176" class="m" fill="#c9d1d9" text-anchor="end">17%</text>
+<rect x="24" y="197" width="16" height="16" rx="3" fill="#563d7c"/>
+<text x="50" y="210" class="m" fill="#c9d1d9" font-weight="bold">CSS</text>
+<rect x="180" y="199" width="626" height="12" rx="6" fill="#21262d"/>
+<rect x="180" y="199" width="62.6" height="12" rx="6" fill="#563d7c"/>
+<text x="876" y="210" class="m" fill="#c9d1d9" text-anchor="end">10%</text>
+<rect x="24" y="231" width="16" height="16" rx="3" fill="#e34c26"/>
+<text x="50" y="244" class="m" fill="#c9d1d9" font-weight="bold">HTML</text>
+<rect x="180" y="233" width="626" height="12" rx="6" fill="#21262d"/>
+<rect x="180" y="233" width="10" height="12" rx="6" fill="#e34c26"/>
+<text x="876" y="244" class="m" fill="#c9d1d9" text-anchor="end">1%</text></svg>
