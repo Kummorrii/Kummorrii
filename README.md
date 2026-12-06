@@ -1,62 +1,89 @@
-<h1 align="center">Hi 👋, I'm Glenn Michael L. Orlanes</h1>
+<div align="center">
+
+```bash
+$ neofetch
+```
+
+<table>
+<tr>
+<td align="center" valign="middle" width="320">
+  <img src="./avatar.jpg" width="280" alt="avatar" />
+</td>
+<td valign="middle">
+
+```yaml
+kummorrii@github
+────────────────────────────────────────
+Name ........ Glenn Michael L. Orlanes (kummorrii)
+Role ........ Aspiring Developer
+School ...... BSIT-2 @ Cebu Institute of Technology
+Status ...... Surviving College
+Uptime ...... 6 months on GitHub
+Languages ... JavaScript, TypeScript, CSS, Python
+
+── About Me ────────────────────────────
+Working on .. myself and my skills
+Currently ... larping in tech
+Focus ....... building consistency and real projects
+
+── Contact ─────────────────────────────
+Email ....... glennmichael.orlanes@cit.edu
+GitHub ...... github.com/Kummorrii
+
+── GitHub Stats ────────────────────────
+Repos ....... 6      Stars ....... 12
+Followers ... 8      Following ... 2
+Contribs .... 141    Active days . 22
+```
+
+</td>
+</tr>
+</table>
+
+</div>
+
+<br/>
+
+```bash
+$ ls ~/projects
+```
+
+| | Project | Description | ★ |
+|---|---|---|---|
+| `drwx` | [**f1-race-predictor/**](https://github.com/Kummorrii/f1-race-predictor) | | 4 |
+| `drwx` | [**asa-g/**](https://github.com/Kummorrii/asa-g) | super gps by g | 2 |
+| `drwx` | [**Project-Cosima/**](https://github.com/Kummorrii/Project-Cosima) | | 2 |
+| `drwx` | [**asa/**](https://github.com/Kummorrii/asa) | super gps | 1 |
+| `drwx` | [**Personal-Website/**](https://github.com/Kummorrii/Personal-Website) | My personal website :D | 1 |
+
+<br/>
+
+```bash
+$ cat languages.txt
+```
 
 <p align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=24&pause=1000&color=0E75B6&center=true&vCenter=true&width=700&lines=Interested+in+Cyber+Security;Aspiring+Developer;Surviving+College;Building+Projects+and+Skills" />
+  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Kummorrii&layout=compact&hide_title=true&theme=github_dark&bg_color=0d1117&border_color=30363d&card_width=500" alt="Top languages" />
 </p>
 
-<h3 align="center">BSIT-1 Student • Cebu Institute of Technology</h3>
+<br/>
+
+```bash
+$ git log --since=26.weeks
+```
 
 <p align="center">
-  💻 Aspiring Developer • ⚛️ React in progress • 🎓 College Survivor
+  <img src="https://github-readme-streak-stats.herokuapp.com/?user=Kummorrii&theme=github-dark-blue&hide_border=false&border_radius=8" alt="Streak stats" />
 </p>
-
----
-
-## ⚡ About Me
-
-- 🔭 Currently working on **myself and my skills**
-- 🌱 Learning **React + exploring Cyber Security**
-- 🎯 Focused on building consistency and real projects
-- 📫 Reach me at **glennmichael.orlanes@cit.edu**
-
----
-
-## 🚀 Goals
-
-- 🔨 Build more **React apps** (and actually finish them)
-- 🎓 Finish college *(lol… but seriously)*
-- 🧠 Master **something valuable**
-
----
-
-## 🧰 Tech Stack
 
 <p align="center">
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg" height="50"/>
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" height="50"/>
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" height="50"/>
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" height="50"/>
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" height="50"/>
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" height="50"/>
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg" height="50"/>
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" height="50"/>
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" height="50"/>
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" height="50"/>
+  <img src="https://github-readme-activity-graph.vercel.app/graph?username=Kummorrii&theme=github-compact&bg_color=0d1117&hide_border=true" alt="Activity graph" />
 </p>
 
----
+<br/>
 
-## 📱Socials
+<div align="center">
 
-<p align="center"> <a href="https://github.com/sc3t1c"> <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" height="40"/> </a> <a href="https://fb.com/me.is.glennorlanes"> <img src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/facebook.svg" height="40"/> </a> <a href="https://instagram.com/cigglen"> <img src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/instagram.svg" height="40"/> </a> </p>
+`~/links` · [GitHub](https://github.com/Kummorrii)
 
----
-
-## 📌 Current Focus
-
-```javascript
-while (!success) {
-  learn();
-  build();
-  improve();
-}
+</div>
