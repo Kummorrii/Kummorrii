@@ -1,28 +1,27 @@
 <div align="center">
 
-<img src="assets/neofetch.svg" width="100%" alt="Kummorrii neofetch" />
+<picture>
+<source media="(min-width: 1012px)" srcset="assets/hero-wide.svg">
+<img src="assets/hero.svg" width="828" alt="Glenn Michael L. Orlanes, Aspiring Developer. BSIT-2 @ Cebu Institute of Technology" />
+</picture>
 
-<br>
+<a href="https://glennmichaelorlanes.vercel.app/"><img src="assets/link-0.svg" width="166" alt="Portfolio" /></a>
+<a href="mailto:glennmichael.orlanes@cit.edu"><img src="assets/link-1.svg" width="166" alt="Email" /></a>
+<a href="https://www.facebook.com/me.is.glennorlanes"><img src="assets/link-2.svg" width="166" alt="Facebook" /></a>
+<a href="https://www.instagram.com/roscaelifer__/"><img src="assets/link-3.svg" width="166" alt="Instagram" /></a>
 
-<img src="assets/projects-head.svg" width="100%" alt="ls ~/projects" />
-<br>
-<a href="https://github.com/Kummorrii/f1-race-predictor"><img src="assets/project-0.svg" width="100%" alt="f1-race-predictor" /></a><br>
-<a href="https://github.com/Kummorrii/asa-g"><img src="assets/project-1.svg" width="100%" alt="asa-g" /></a><br>
-<a href="https://github.com/Kummorrii/Project-Cosima"><img src="assets/project-2.svg" width="100%" alt="Project-Cosima" /></a><br>
-<a href="https://github.com/Kummorrii/Personal-Website"><img src="assets/project-3.svg" width="100%" alt="Personal-Website" /></a><br>
-<a href="https://github.com/Kummorrii/asa"><img src="assets/project-4.svg" width="100%" alt="asa" /></a><br>
-<a href="https://github.com/Kummorrii/Orlanes-Version-c-command-line-projects"><img src="assets/project-5.svg" width="100%" alt="Orlanes-Version-c-command-line-projects" /></a>
+<h3>Projects</h3>
 
-<br>
+<a href="https://github.com/Kummorrii/hartype"><img src="assets/project-0.svg" width="412" alt="hartype" /></a>
+<a href="https://github.com/Kummorrii/f1-race-predictor"><img src="assets/project-1.svg" width="412" alt="f1-race-predictor" /></a>
+<a href="https://github.com/Kummorrii/asa-g"><img src="assets/project-2.svg" width="412" alt="asa-g" /></a>
+<a href="https://github.com/Kummorrii/Project-Cosima"><img src="assets/project-3.svg" width="412" alt="Project-Cosima" /></a>
+<a href="https://github.com/Kummorrii/Personal-Website"><img src="assets/project-4.svg" width="412" alt="Personal-Website" /></a>
+<a href="https://github.com/Kummorrii/asa"><img src="assets/project-5.svg" width="412" alt="asa" /></a>
 
-<img src="assets/languages.svg" width="100%" alt="languages" />
+<h3>Stats</h3>
 
-<br>
-
-<img src="assets/gitlog.svg" width="100%" alt="git log" />
-
-<br>
-
-<a href="mailto:glennmichael.orlanes@cit.edu"><img src="assets/link-0.svg" height="40" alt="Email" /></a>&nbsp;&nbsp;<a href="https://github.com/Kummorrii"><img src="assets/link-1.svg" height="40" alt="GitHub" /></a>&nbsp;&nbsp;<a href="https://www.facebook.com/me.is.glennorlanes"><img src="assets/link-2.svg" height="40" alt="Facebook" /></a>&nbsp;&nbsp;<a href="https://www.instagram.com/roscaelifer__/"><img src="assets/link-3.svg" height="40" alt="Instagram" /></a>
+<img src="assets/languages.svg" width="412" alt="Languages: JavaScript 47%, TypeScript 19%, CSS 11%, Python 11%, Rust 8%" />
+<img src="assets/activity.svg" width="412" alt="188 contributions in the last year" />
 
 </div>
