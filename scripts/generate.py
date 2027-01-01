@@ -271,10 +271,10 @@ def card_activity(d):
         o += [text(24 + i * 128, 226, n, 34, "b"), text(24 + i * 128, 248, label, 16, "", DIM)]
     return svg(CW, PANEL, o, "SXB")
 
-BUTTON = 166
+BUTTON = 152
 def button(label):
     return svg(BUTTON, 52, [f'<path fill="url(#pearl)" stroke="{LILAC}" stroke-width="1.5" d="M20 5H{BUTTON-5}L{BUTTON-20} 47H5Z"/>',
-                            star(34, 26, 9, CORAL), text(50, 32, label, 18, "x")])
+                            star(31, 26, 9, CORAL), text(45, 32, label, 18, "x")])
 
 # ------------------------------------------------------------------ main
 def write(path, content):
@@ -301,7 +301,7 @@ def main():
     for i, (lab, url) in enumerate(links):
         write(f"assets/link-{i}.svg", button(lab))
         btn.append(f'<a href="{esc(url)}"><img src="assets/link-{i}.svg" width="{BUTTON}" alt="{esc(lab)}" /></a>')
-    cards = "\n".join(f'<a href="{esc(r["url"])}"><img src="assets/project-{i}.svg" width="{CW}" alt="{esc(r["name"])}" /></a>'
+    cards = "\n".join(f'<a href="{esc(r["url"])}"><img src="assets/project-{i}.svg" width="{CW-4}" alt="{esc(r["name"])}" /></a>'
                       for i, r in enumerate(d["projects"]))
     nl = "\n"
     write("README.md", f"""<div align="center">
@@ -319,8 +319,8 @@ def main():
 
 <h3>Stats</h3>
 
-<img src="assets/languages.svg" width="{CW}" alt="Languages: {esc(', '.join(f'{n} {p}%' for n, p, _ in d['langs']))}" />
-<img src="assets/activity.svg" width="{CW}" alt="{d['total']} contributions in the last year" />
+<img src="assets/languages.svg" width="{CW-4}" alt="Languages: {esc(', '.join(f'{n} {p}%' for n, p, _ in d['langs']))}" />
+<img src="assets/activity.svg" width="{CW-4}" alt="{d['total']} contributions in the last year" />
 
 </div>
 """)
