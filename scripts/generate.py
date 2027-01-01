@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the terminal-style profile cards + README.md from live GitHub data.
+"""Builds the Remielle-style profile cards + README.md from live GitHub data.
 Usage:  GITHUB_TOKEN=... python scripts/generate.py      (real data)
         python scripts/generate.py --mock                 (offline preview)
 Only the Python standard library is needed."""
@@ -9,11 +9,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CFG = json.load(open(os.path.join(ROOT, "config.json"), encoding="utf-8"))
 USER = CFG["username"]
 
-W = 900
-GAP = 10
-CARD, BORDER, ROWLINE = "#0d1117", "#30363d", "#21262d"
-TXT, DIM, ACC, GRN, PINK = "#c9d1d9", "#6e7681", "#58a6ff", "#3fb950", "#f4a6c6"
-FONT = "'SF Mono','Cascadia Code',Consolas,'Courier New',monospace"
+CW = 412        # card width
+INK, DIM, LILAC, CORAL, ROSE = "#34284f", "#6c6088", "#b8a8e3", "#ee6a80", "#b52d4c"
+LANG_TINT = ["#ee6a80", "#8f7fd0", "#f4a3b3", "#b8a8e3", "#6c6088"]
+FONTS = json.load(open(os.path.join(ROOT, "assets/fonts.json")))    # Bodoni Moda, Barlow Semi Condensed (OFL)
 LANG_FALLBACK = {"JavaScript": "#f1e05a", "TypeScript": "#3178c6", "CSS": "#a78bca",
                  "Python": "#3572a5", "HTML": "#e34c26", "C": "#8a8a8a"}
 
@@ -119,189 +118,212 @@ def derive(u):
     projects = [r for r in repos if r["name"].lower() != USER.lower()]
     projects.sort(key=lambda r: r["pushedAt"] or "", reverse=True)      # newest first...
     projects.sort(key=lambda r: -r["stargazerCount"])                   # ...then most stars first
+    featured = CFG.get("featured", [])                                  # ...after the ones picked in config.json
+    projects.sort(key=lambda r: featured.index(r["name"]) if r["name"] in featured else len(featured))
     projects = projects[: CFG.get("max_projects", 6)]
     return dict(stars=stars, cur=cur, best=best, active=active, uptime=uptime, langs=langs,
                 projects=projects, days=days, total=u["contributionsCollection"]["contributionCalendar"]["totalContributions"],
                 synced=now.strftime("%Y-%m-%d"))
 
 # ------------------------------------------------------------------ svg helpers
-def svg(w, h, body):
-    h += GAP   # transparent bottom margin so stacked cards never touch
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">'
-            f'<style>.m{{font:14px {FONT}}}.s{{font:12px {FONT}}}.big{{font:bold 26px {FONT}}}'
-            f'.blink{{animation:b 1s steps(2) infinite}}@keyframes b{{50%{{opacity:0}}}}</style>'
-            + "\n".join(body) + "</svg>")
+# Each card is CW wide. GitHub puts two next to each other on a computer and one per row on a
+# phone, so the text never shrinks much. Only the hero has a separate wide version.
+def svg(w, h, body, fonts="SX", css=""):
+    faces = "".join(f"@font-face{{font-family:{k};src:url(data:font/woff2;base64,{FONTS[k]}) format('woff2')}}" for k in fonts)
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}"><style>{faces}'
+            f'text{{font:17px S,"Arial Narrow",Arial,sans-serif;fill:{INK}}}.x{{font-family:X,"Arial Narrow",Arial,sans-serif;font-weight:700}}'
+            f'.b{{font-family:B,Georgia,serif;font-style:italic;font-weight:800}}{css}</style>'
+            f'<defs><linearGradient id="pearl" x2="1" y2="1"><stop stop-color="#fffdfe"/><stop offset=".55" stop-color="#f8f2fb"/>'
+            f'<stop offset="1" stop-color="#e6dcf6"/></linearGradient></defs>' + "\n".join(body) + "</svg>")
 
-def frame(h, stroke=BORDER):
-    return f'<rect x="2" y="2" width="{W-4}" height="{h-4}" rx="10" fill="{CARD}" stroke="{stroke}" stroke-width="1.5"/>'
+def text(x, y, s, size=17, cls="", fill=INK, extra=""):
+    return f'<text x="{x}" y="{y}" class="{cls}" style="font-size:{size}px;fill:{fill}" {extra}>{esc(s)}</text>'
 
-def titlebar():
-    o = [f'<path d="M2 36 H{W-2}" stroke="{BORDER}"/>']
-    for i, c in enumerate(["#ff5f56", "#ffbd2e", "#27c93f"]):
-        o.append(f'<circle cx="{24+i*18}" cy="19" r="5" fill="{c}"/>')
-    return o
+def wrap(s, width, lines):
+    """Splits text into at most `lines` lines of about `width` characters."""
+    out, line = [], ""
+    for word in s.split():
+        if line and len(line) + 1 + len(word) > width:
+            out.append(line); line = word
+        else: line = f"{line} {word}".strip()
+    out.append(line)
+    if len(out) > lines: out = out[:lines]; out[-1] = out[-1][: width - 1].rstrip(" ,.") + "…"
+    return out
 
-def prompt(cmd, y=64):
-    return (f'<text x="24" y="{y}" class="m" fill="{TXT}"><tspan fill="{GRN}">$</tspan> {esc(cmd)}'
-            f'<tspan fill="{GRN}" class="blink"> █</tspan></text>')
+def star(x, y, r, fill="#fff", cls=""):
+    """The four-point star of her hair clip."""
+    k = r * .16
+    return (f'<path class="{cls}" fill="{fill}" d="M{x} {y-r}Q{x+k} {y-k} {x+r*.72} {y}Q{x+k} {y+k} {x} {y+r}'
+            f'Q{x-k} {y+k} {x-r*.72} {y}Q{x-k} {y-k} {x} {y-r}Z"/>')
+
+def rapier(x, y, n):
+    return (f'<g transform="translate({x} {y})"><path fill="{INK}" d="M0-2H26V2H0Z"/><circle r="4" fill="{CORAL}"/>'
+            f'<path fill="none" stroke="{INK}" stroke-width="2.5" d="M14 7C26 10 31 4 30 0C31-4 26-10 14-7"/>'
+            f'<path fill="{LILAC}" d="M31-2.6L{n} 0L31 2.6Z"/><path fill="#fff" d="M31-2.6L{n} 0L31 0Z"/></g>')
+
+def blade(angle, n, w, fill, ring=0):
+    """One feather, pointing right from the shoulder, then turned by angle."""
+    o = (f'<path fill="{fill}" stroke="#7d70ab" stroke-width="1.3" stroke-linejoin="round" '
+         f'd="M0 {-w*.2:.1f}C{n*.25:.1f} {-w*.75:.1f} {n*.68:.1f} {-w*.55:.1f} {n} 0C{n*.72:.1f} {w*.28:.1f} {n*.4:.1f} {w*.5:.1f} 0 {w*.3:.1f}Z"/>'
+         f'<path fill="none" stroke="#b9aedb" stroke-width="1" d="M{n*.16:.1f} {-w*.12:.1f}Q{n*.6:.1f} {-w*.3:.1f} {n*.93:.1f} 0"/>')
+    if ring:
+        o += (f'<g transform="translate({n*.5:.1f} {-w*.12:.1f}) rotate(-4)"><ellipse rx="{ring*2.5:.1f}" ry="{ring}" fill="#a79cca"/>'
+              f'<path fill="{CORAL}" d="M{-ring*1.7:.1f} {-ring*.62:.1f}H{ring*.9:.1f}L{ring*1.5:.1f} {ring*.62:.1f}H{-ring*1.1:.1f}Z"/>'
+              f'<path fill="#ffc9d2" d="M{-ring*1.7:.1f} {-ring*.62:.1f}H{ring*.9:.1f}l2 2H{-ring*1.5:.1f}Z"/></g>')
+    return f'<g transform="rotate({angle})">{o}</g>'
+
+def wings(cx, cy, k):
+    soft = [(70, 128, 40), (57, 150, 44), (44, 166, 46), (31, 178, 46)]
+    hard = [(14, 190, 50, 6), (-2, 216, 56, 7), (-17, 242, 62, 8), (-32, 268, 70, 9.5)]
+    one = "".join(blade(a, n, w, "url(#down)") for a, n, w in soft) + "".join(blade(a, n, w, "url(#steel)", r) for a, n, w, r in hard)
+    side = lambda flip: f'<g transform="translate({cx} {cy}) scale({-k if flip else k} {k})"><g class="wing">{one}</g></g>'
+    return side(False) + side(True)
+
+HERO_DEFS = """<defs><linearGradient id="sky" x1=".1" x2=".75" y2="1"><stop stop-color="#8f7fd0"/><stop offset=".5" stop-color="#c9a9e0"/><stop offset="1" stop-color="#ffb9c4"/></linearGradient>
+<linearGradient id="steel"><stop stop-color="#cfd3e6"/><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#d9d5ee"/></linearGradient>
+<linearGradient id="down"><stop stop-color="#cbbcec"/><stop offset=".5" stop-color="#fbf7ff"/><stop offset="1" stop-color="#f6c6d6"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>"""
+HERO_CSS = """.wing{animation:w 5s ease-in-out infinite alternate}@keyframes w{from{transform:rotate(3deg)}to{transform:rotate(-4deg)}}
+.tw{animation:t 3.2s ease-in-out infinite alternate}.tw.l{animation-delay:-1.9s}@keyframes t{from{opacity:.25}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.wing,.tw{animation:none}}"""
+
+def portrait(cx, cy, r, k):
+    return (f'<circle cx="{cx}" cy="{cy}" r="{r*2.3:.0f}" fill="url(#glow)"/>' + wings(cx, cy + 6, k)
+            + f'<circle cx="{cx}" cy="{cy}" r="{r+7}" fill="#fff"/><circle cx="{cx}" cy="{cy}" r="{r+3}" fill="{CORAL}"/>'
+            f'<clipPath id="face"><circle cx="{cx}" cy="{cy}" r="{r}"/></clipPath>'
+            f'<image href="data:image/jpeg;base64,{read_avatar()}" x="{cx-r}" y="{cy-r}" width="{2*r}" height="{2*r}" clip-path="url(#face)"/>'
+            + star(cx + r * .8, cy - r * .74, 21, "#7d70ab") + star(cx + r * .8, cy - r * .74, 17))
 
 def read_avatar():
-    p = os.path.join(ROOT, CFG["avatar"])
-    return base64.b64encode(open(p, "rb").read()).decode()
+    return base64.b64encode(open(os.path.join(ROOT, CFG["avatar"]), "rb").read()).decode()
 
 # ------------------------------------------------------------------ cards
-def card_neofetch(u, d):
-    X, V = 320, 490
-    rows = []   # (kind, ...)
-    rows += [("head", f"{USER.lower()}@github"),
-             ("kv", "Name", CFG["name"]), ("kv", "Role", CFG["role"]), ("kv", "School", CFG["school"]),
-             ("kv", "Status", CFG["status"]), ("kv", "Uptime", d["uptime"]),
-             ("kv", "Languages", ", ".join(n for n, _, _ in d["langs"]) or "-"),
-             ("kv", "Currently", CFG["currently"]), ("gap",), ("head", "Contact")]
-    if CFG.get("email"): rows.append(("kv", "Email", CFG["email"]))
-    rows.append(("kv", "GitHub", f"github.com/{USER}"))
-    for s in CFG.get("socials", []): rows.append(("kv", s["label"], s.get("display") or s["url"].replace("https://", "").replace("http://", "").rstrip("/")))
-    rows += [("gap",), ("head", "GitHub Stats"),
-             ("kv2", "Repos", u["repositories"]["totalCount"], "Stars", d["stars"]),
-             ("kv2", "Followers", u["followers"]["totalCount"], "Following", u["following"]["totalCount"]),
-             ("kv2", "Contributions", d["total"], "Active days", d["active"])]
-    o, y = [], 66
-    for r in rows:
-        if r[0] == "head":
-            o.append(f'<text x="{X}" y="{y}" class="m" fill="{ACC}" font-weight="bold">{esc(r[1])}</text>')
-            o.append(f'<path d="M{X+len(r[1])*8.4+10} {y-4} H{W-24}" stroke="{BORDER}"/>'); y += 22
-        elif r[0] == "kv":
-            o.append(f'<text x="{X}" y="{y}" class="m" fill="{ACC}">{esc(r[1])}</text><text x="{V}" y="{y}" class="m" fill="{TXT}">{esc(r[2])}</text>'); y += 19
-        elif r[0] == "kv2":
-            o.append(f'<text x="{X}" y="{y}" class="m" fill="{ACC}">{r[1]}</text><text x="{V}" y="{y}" class="m" fill="{TXT}">{r[2]}</text>'
-                     f'<text x="{V+130}" y="{y}" class="m" fill="{ACC}">{r[3]}</text><text x="{V+240}" y="{y}" class="m" fill="{TXT}">{r[4]}</text>'); y += 19
-        else: y += 9
-    h = max(y + 20, 330)
-    head = [frame(h, PINK),
-            f'<text x="24" y="34" class="m" fill="{TXT}"><tspan fill="{GRN}">{USER.lower()}@github</tspan>:<tspan fill="{ACC}">~</tspan>$ neofetch</text>',
-            '<clipPath id="c"><rect x="24" y="56" width="260" height="260" rx="14"/></clipPath>',
-            f'<rect x="22" y="54" width="264" height="264" rx="15" fill="none" stroke="{PINK}" stroke-width="2"/>',
-            f'<image href="data:image/jpeg;base64,{read_avatar()}" x="24" y="56" width="260" height="260" clip-path="url(#c)" preserveAspectRatio="xMidYMid slice"/>']
-    return svg(W, h, head + o)
+def hero_text(u, d, x, y, w):
+    first, _, last = CFG["name"].rpartition(" ")
+    o = [text(x, y, first, 27, "b"), text(x - 3, y + 62, last, 72, "b"), rapier(x + 4, y + 90, w - 4)]
+    y += 126
+    for label, value in [("Role", CFG["role"]), ("School", CFG["school"]), ("Status", CFG["status"]),
+                         ("Currently", CFG["currently"]), ("Here for", d["uptime"].replace(" on GitHub", ""))]:
+        o += [text(x, y, label, 17, "x", ROSE), text(x + 78, y, value)]
+        y += 26
+    y += 22
+    for i, (label, n) in enumerate([("repos", u["repositories"]["totalCount"]), ("stars", d["stars"]), ("followers", u["followers"]["totalCount"])]):
+        sx = x + i * w / 3
+        o += [text(sx, y + 12, n, 38, "b"), text(sx + 12 + 20 * len(str(n)), y + 12, label)]
+    return o
 
-def card_projects_head():
-    return svg(W, 84, [frame(84)] + titlebar() + [prompt("ls ~/projects")])
+def sky(w, h, panel):
+    return [HERO_DEFS, f'<clipPath id="card"><rect x="4" y="4" width="{w-8}" height="{h-8}" rx="22"/></clipPath><g clip-path="url(#card)">',
+            f'<path fill="url(#sky)" d="M0 0H{w}V{h}H0Z"/><path fill="url(#pearl)" d="{panel}"/>']
 
-def card_row(r):
-    desc = (r["description"] or "")
-    if len(desc) > 38: desc = desc[:37] + "…"
-    name = r["name"] + "/"
-    if len(name) > 30: name = name[:29] + "…/"
-    return svg(W, 48, [
-        frame(48),
-        f'<text x="24" y="29" class="m" fill="{DIM}">{"dr-x" if r["isFork"] else "drwx"}</text>',
-        f'<rect x="80" y="16" width="16" height="16" rx="3" fill="{ACC}" opacity=".85"/>',
-        f'<text x="106" y="29" class="m" fill="{ACC}" font-weight="bold" text-decoration="underline">{esc(name)}</text>',
-        f'<text x="440" y="29" class="s" fill="{DIM}">{esc(desc)}</text>',
-        f'<text x="{W-70}" y="29" class="m" fill="{GRN}" text-anchor="end">★</text>'
-        f'<text x="{W-30}" y="29" class="m" fill="{GRN}" text-anchor="end">{r["stargazerCount"]}</text>'])
+def card_hero(u, d):
+    h = 664
+    return svg(CW, h, sky(CW, h, f"M0 320L{CW} 262V{h}H0Z") + [star(206, 40, 11, cls="tw"), star(40, 236, 9, cls="tw l"), star(376, 226, 7, cls="tw")]
+               + [portrait(CW / 2, 172, 68, .88)] + hero_text(u, d, 30, 344, CW - 60) + ["</g>"], "SXB", HERO_CSS)
 
+def card_hero_wide(u, d):
+    w, h = 2 * CW + 4, 384
+    return svg(w, h, sky(w, h, f"M480 0H{w}V{h}H398Z") + [star(40, 250, 12, cls="tw"), star(218, 44, 10, cls="tw l"), star(112, 340, 9, cls="tw l")]
+               + [portrait(218, 206, 80, .92)] + hero_text(u, d, 476, 62, 340) + ["</g>"], "SXB", HERO_CSS)
+
+def pearl(h):
+    return f'<rect x="4.75" y="4.75" width="{CW-9.5}" height="{h-9.5}" rx="18" fill="url(#pearl)" stroke="{LILAC}" stroke-width="1.5"/>'
+
+def card_project(r):
+    h = 138
+    name = r["name"] if len(r["name"]) <= 27 else r["name"][:26] + "…"
+    desc = CFG.get("descriptions", {}).get(r["name"]) or r["description"] or ""
+    lang = (r["languages"]["edges"] or [{"node": {"name": "", "color": None}}])[0]["node"]
+    o = [pearl(h), f'<clipPath id="c"><rect x="5.5" y="5.5" width="{CW-11}" height="{h-11}" rx="17"/></clipPath><g clip-path="url(#c)">'
+         f'<path fill="{LILAC}" opacity=".35" d="M{CW} 84C372 92 330 112 300 {h}H{CW}Z"/><path fill="#fff" d="M{CW} 103C384 108 352 120 332 {h}H{CW}Z"/></g>',
+         text(24, 40, name, 25, "x")]
+    o += [text(24, 65 + i * 21, l) for i, l in enumerate(wrap(desc, 47, 2))]
+    if lang["name"]:
+        o += [f'<circle cx="30" cy="112" r="6" fill="{lang["color"] or LANG_FALLBACK.get(lang["name"], DIM)}"/>', text(43, 118, lang["name"], 16, "x", DIM)]
+    if r["stargazerCount"]:
+        o += [star(CW - 50, 112, 11, CORAL), text(CW - 38, 118, r["stargazerCount"], 17, "x")]
+    return svg(CW, h, o)
+
+PANEL = 274
 def card_langs(d):
-    langs = d["langs"] or [("none yet", 0, DIM)]
-    h = 84 + len(langs) * 34 + 8
-    o = [frame(h)] + titlebar() + [prompt("cat languages.txt")]
-    bx, bw = 180, W - 24 - 180 - 70
-    for i, (n, p, c) in enumerate(langs):
-        y = 108 + i * 34
-        o += [f'<rect x="24" y="{y-13}" width="16" height="16" rx="3" fill="{c}"/>',
-              f'<text x="50" y="{y}" class="m" fill="{TXT}" font-weight="bold">{esc(n)}</text>',
-              f'<rect x="{bx}" y="{y-11}" width="{bw}" height="12" rx="6" fill="{ROWLINE}"/>',
-              f'<rect x="{bx}" y="{y-11}" width="{max(bw*p/100, 10)}" height="12" rx="6" fill="{c}"/>',
-              f'<text x="{W-24}" y="{y}" class="m" fill="{TXT}" text-anchor="end">{p}%</text>']
-    return svg(W, h, o)
+    o = [pearl(PANEL), text(24, 46, "Languages", 30, "b")]
+    bx, bw = 24, CW - 48
+    for i, (n, p, c) in enumerate(d["langs"]):
+        y = 76 + i * 37
+        o += [text(bx, y, n, 17, "x"), text(bx + bw, y, f"{p}%", 17, "", DIM, 'text-anchor="end"'),
+              f'<path fill="{LILAC}" opacity=".45" d="M{bx} {y+7}H{bx+bw}L{bx+bw-6} {y+14}H{bx}Z"/>',
+              f'<path fill="{LANG_TINT[i]}" d="M{bx} {y+7}H{bx+max(bw*p/100, 10):.0f}l-6 7H{bx}Z"/>']
+    return svg(CW, PANEL, o, "SXB")
 
-def card_gitlog(d):
-    h = 268
-    o = [frame(h)] + titlebar() + [prompt("git log --since=26.weeks")]
-    # last 26 weeks, placed by weekday
-    days = d["days"]
+def card_activity(d):
+    o = [pearl(PANEL), text(24, 46, "Activity", 30, "b"), text(CW - 24, 46, f'updated {d["synced"]}', 15, "", DIM, 'text-anchor="end"')]
     by_week = {}
-    for x in days:
+    for x in d["days"]:
         date = dt.date.fromisoformat(x["date"])
-        sunday = date - dt.timedelta(days=(date.weekday() + 1) % 7)
-        by_week.setdefault(sunday, {})[x["weekday"]] = x["contributionCount"]
-    weeks = sorted(by_week)[-26:]
+        by_week.setdefault(date - dt.timedelta(days=(date.weekday() + 1) % 7), {})[x["weekday"]] = x["contributionCount"]
+    weeks = sorted(by_week)[-22:]
     mx = max([c for w in weeks for c in by_week[w].values()] + [1])
-    colors = ["#161b22", "#0e4429", "#006d32", "#26a641", "#39d353"]
+    shades = ["#e4dcf3", "#f9bfca", "#f58fa2", CORAL, "#b52d4c"]
     for ci, w in enumerate(weeks):
         for wd, c in by_week[w].items():
-            lvl = 0 if c == 0 else max(1, math.ceil(4 * c / mx))
-            o.append(f'<rect x="{24+ci*20}" y="{92+wd*20}" width="16" height="16" rx="3" fill="{colors[lvl]}"/>')
-    sx = 620
-    for i, (k, v) in enumerate([("STREAK", f'{d["cur"]} day{"s" if d["cur"] != 1 else ""}'),
-                                ("LONGEST", f'{d["best"]} day{"s" if d["best"] != 1 else ""}'),
-                                ("CONTRIBUTIONS · LAST YEAR", str(d["total"]))]):
-        o.append(f'<text x="{sx}" y="{98+i*50}" class="s" fill="{DIM}" letter-spacing="1">{k}</text>')
-        o.append(f'<text x="{sx}" y="{122+i*50}" class="big" fill="{TXT}">{v}</text>')
-    o.append(f'<text x="{W-24}" y="{h-14}" class="s" fill="{DIM}" text-anchor="end">synced {d["synced"]}</text>')
-    return svg(W, h, o)
+            o.append(f'<rect x="{24+ci*17}" y="{64+wd*17}" width="13" height="13" rx="3" fill="{shades[0 if c == 0 else max(1, math.ceil(4*c/mx))]}"/>')
+    for i, (n, label) in enumerate([(d["total"], "contributions"), (d["active"], "active days"), (d["best"], "day best streak")]):
+        o += [text(24 + i * 128, 226, n, 34, "b"), text(24 + i * 128, 248, label, 16, "", DIM)]
+    return svg(CW, PANEL, o, "SXB")
 
-def button(label, color=ACC):
-    w = max(120, len(label) * 9 + 56)
-    return w, svg(w, 40, [
-        f'<rect x="1.5" y="1.5" width="{w-3}" height="37" rx="10" fill="{CARD}" stroke="{BORDER}" stroke-width="1.5"/>',
-        f'<circle cx="22" cy="20" r="5" fill="{color}"/>',
-        f'<text x="38" y="25" class="m" fill="{TXT}">{esc(label)}</text>'])
+BUTTON = 152
+def button(label):
+    return svg(BUTTON, 52, [f'<path fill="url(#pearl)" stroke="{LILAC}" stroke-width="1.5" d="M20 5H{BUTTON-5}L{BUTTON-20} 47H5Z"/>',
+                            star(31, 26, 9, CORAL), text(45, 32, label, 18, "x")])
 
 # ------------------------------------------------------------------ main
 def write(path, content):
     full = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
-    open(full, "w", encoding="utf-8").write(content)
+    open(full, "w", encoding="utf-8", newline="\n").write(content)
 
 def main():
     u = mock() if "--mock" in sys.argv else fetch()
     d = derive(u)
-    write("assets/neofetch.svg", card_neofetch(u, d))
-    write("assets/projects-head.svg", card_projects_head())
-    for i, r in enumerate(d["projects"]): write(f"assets/project-{i}.svg", card_row(r))
-    for j in range(len(d["projects"]), 12):      # drop stale rows
+    write("assets/hero.svg", card_hero(u, d))
+    write("assets/hero-wide.svg", card_hero_wide(u, d))
+    for i, r in enumerate(d["projects"]): write(f"assets/project-{i}.svg", card_project(r))
+    for j in range(len(d["projects"]), 12):      # drop stale cards
         p = os.path.join(ROOT, f"assets/project-{j}.svg")
         if os.path.exists(p): os.remove(p)
     write("assets/languages.svg", card_langs(d))
-    write("assets/gitlog.svg", card_gitlog(d))
+    write("assets/activity.svg", card_activity(d))
 
-    links = []
-    if CFG.get("email"): links.append(("Email", f"mailto:{CFG['email']}", "#f4a6c6"))
-    links.append(("GitHub", f"https://github.com/{USER}", GRN))
-    for s in CFG.get("socials", []): links.append((s["label"], s["url"], ACC))
+    links = [("Portfolio", CFG["website"])] if CFG.get("website") else []
+    if CFG.get("email"): links.append(("Email", f"mailto:{CFG['email']}"))
+    links += [(s["label"], s["url"]) for s in CFG.get("socials", [])]
     btn = []
-    for i, (lab, url, col) in enumerate(links):
-        w, s = button(lab, col); write(f"assets/link-{i}.svg", s)
-        btn.append(f'<a href="{esc(url)}"><img src="assets/link-{i}.svg" height="40" alt="{esc(lab)}" /></a>')
+    for i, (lab, url) in enumerate(links):
+        write(f"assets/link-{i}.svg", button(lab))
+        btn.append(f'<a href="{esc(url)}"><img src="assets/link-{i}.svg" width="{BUTTON}" alt="{esc(lab)}" /></a>')
+    cards = "\n".join(f'<a href="{esc(r["url"])}"><img src="assets/project-{i}.svg" width="{CW-4}" alt="{esc(r["name"])}" /></a>'
+                      for i, r in enumerate(d["projects"]))
+    nl = "\n"
+    write("README.md", f"""<div align="center">
 
-    rows = "<br>\n".join(f'<a href="{esc(r["url"])}"><img src="assets/project-{i}.svg" width="100%" alt="{esc(r["name"])}" /></a>'
-                         for i, r in enumerate(d["projects"]))
-    readme = f"""<div align="center">
+<picture>
+<source media="(min-width: 1012px)" srcset="assets/hero-wide.svg">
+<img src="assets/hero.svg" width="{2*CW+4}" alt="{esc(CFG['name'])}, {esc(CFG['role'])}. {esc(CFG['school'])}" />
+</picture>
 
-<img src="assets/neofetch.svg" width="100%" alt="{USER} neofetch" />
+{nl.join(btn)}
 
-<br>
+<h3>Projects</h3>
 
-<img src="assets/projects-head.svg" width="100%" alt="ls ~/projects" />
-<br>
-{rows}
+{cards}
 
-<br>
+<h3>Stats</h3>
 
-<img src="assets/languages.svg" width="100%" alt="languages" />
-
-<br>
-
-<img src="assets/gitlog.svg" width="100%" alt="git log" />
-
-<br>
-
-{"&nbsp;&nbsp;".join(btn)}
+<img src="assets/languages.svg" width="{CW-4}" alt="Languages: {esc(', '.join(f'{n} {p}%' for n, p, _ in d['langs']))}" />
+<img src="assets/activity.svg" width="{CW-4}" alt="{d['total']} contributions in the last year" />
 
 </div>
-"""
-    write("README.md", readme)
+""")
     print("ok:", len(d["projects"]), "projects,", d["total"], "contributions, streak", d["cur"])
 
 if __name__ == "__main__":

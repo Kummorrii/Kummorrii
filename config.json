@@ -19,5 +19,14 @@
     }
   ],
   "max_projects": 6,
-  "avatar": "assets/avatar-small.jpg"
+  "avatar": "assets/avatar-small.jpg",
+  "website": "https://glennmichaelorlanes.vercel.app/",
+  "featured": [
+    "hartype"
+  ],
+  "descriptions": {
+    "f1-race-predictor": "Predicts Formula 1 results from real race data.",
+    "Project-Cosima": "Fly through a 3D map of the Milky Way.",
+    "asa-g": "“Asa ta padulong?” A Cebu trip planner that takes you the longest way."
+  }
 }
