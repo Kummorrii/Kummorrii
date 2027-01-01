@@ -21,7 +21,7 @@
 
 <h3>Stats</h3>
 
-<img src="assets/languages.svg" width="408" alt="Languages: JavaScript 47%, TypeScript 19%, Python 11%, CSS 11%, Rust 8%" />
-<img src="assets/activity.svg" width="408" alt="192 contributions in the last year" />
+<img src="assets/languages.svg" width="408" alt="Languages: JavaScript 47%, TypeScript 19%, Python 12%, CSS 11%, Rust 8%" />
+<img src="assets/activity.svg" width="408" alt="194 contributions in the last year" />
 
 </div>

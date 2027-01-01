@@ -9,9 +9,9 @@
 <path fill="#b8a8e3" opacity=".45" d="M24 120H388L382 127H24Z"/>
 <path fill="#8f7fd0" d="M24 120H93l-6 7H24Z"/>
 <text x="24" y="150" class="x" style="font-size:17px;fill:#34284f" >Python</text>
-<text x="388" y="150" class="" style="font-size:17px;fill:#6c6088" text-anchor="end">11%</text>
+<text x="388" y="150" class="" style="font-size:17px;fill:#6c6088" text-anchor="end">12%</text>
 <path fill="#b8a8e3" opacity=".45" d="M24 157H388L382 164H24Z"/>
-<path fill="#f4a3b3" d="M24 157H64l-6 7H24Z"/>
+<path fill="#f4a3b3" d="M24 157H68l-6 7H24Z"/>
 <text x="24" y="187" class="x" style="font-size:17px;fill:#34284f" >CSS</text>
 <text x="388" y="187" class="" style="font-size:17px;fill:#6c6088" text-anchor="end">11%</text>
 <path fill="#b8a8e3" opacity=".45" d="M24 194H388L382 201H24Z"/>
